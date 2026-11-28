@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-29",
+  "environment": {
+    "python": "3.8.10",
+    "torch": "2.4.1+cu121",
+    "numpy": "1.24.4",
+    "scikit-learn": "1.3.2 for noise/PCA",
+    "execution": "CPU"
+  },
+  "unit_tests_passed": 7,
+  "smoke_checks": [
+    {
+      "command": "python train.py --synthetic --epochs 2 --output outputs/noise.pt",
+      "exit_code": 0,
+      "result": {
+        "synthetic": true,
+        "epochs": 2,
+        "validation_samples": 20,
+        "seed": 42,
+        "note": "Smoke training only; not a reproduction of historical accuracy"
+      }
+    }
+  ],
+  "scope": "Synthetic smoke checks validate execution only. Original full datasets, pretrained CLIP encoding and historical training were not rerun."
+}
